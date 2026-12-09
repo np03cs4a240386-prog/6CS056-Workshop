@@ -7,12 +7,44 @@ use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
-    public function index()
-    {
-        $students = Student::all();
+    
+public function index()
+{
+    return view('students.index');
+}
 
-        return view('students.index', compact('students'));
+public function data(Request $request)
+{
+    $search = $request->input('search', '');
+
+    $perPage = 10;
+    $page = max(1, (int) $request->input('page', 1));
+
+    $query = Student::query();
+
+    if ($search !== '') {
+        $query->where('name', 'like', '%' . $search . '%');
     }
+
+    $totalStudents = $query->count();
+
+    $lastPage = max(1, (int) ceil($totalStudents / $perPage));
+
+    $page = min($page, $lastPage);
+
+    $students = $query
+        ->orderBy('id')
+        ->take($perPage)
+        ->skip(($page - 1) * $perPage)
+        ->get();
+
+    return response()->json([
+        'students' => $students,
+        'current_page' => $page,
+        'last_page' => $lastPage,
+    ]);
+}
+
 
     public function create()
     {
