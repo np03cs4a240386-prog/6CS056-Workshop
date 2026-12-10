@@ -1,17 +1,3 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>@yield('title', 'Workshop 6')</title>
-
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-</head>
-<body>
-
+<x-layouts.app :title="$__env->yieldContent('title')">
     @yield('content')
-
-</body>
-</html>
+</x-layouts.app>
